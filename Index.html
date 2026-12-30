@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nieuwjaar 2027 🎆</title>
+<style>
+body {
+  background: linear-gradient(#10102e,#39236b);
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 50px 10px;
+}
+h1 { font-size: 38px; }
+.timer {
+  font-size: 25px;
+  font-weight: bold;
+  margin: 35px 0;
+}
+button {
+  background: gold;
+  border: none;
+  border-radius: 25px;
+  padding: 15px 25px;
+  font-size: 18px;
+}
+</style>
+</head>
+<body>
+<h1>🎆 Nieuwjaar 2027 🎆</h1>
+<p>Het nieuwe jaar begint over:</p>
+<div class="timer" id="timer"></div>
+<button onclick="alert('🎉 Gelukkig Nieuwjaar!')">
+Vuurwerk! 🎇
+</button>
+<script>
+function update() {
+ const target = new Date("2027-01-01T00:00:00+01:00");
+ let s = Math.max(0, Math.floor((target-Date.now())/1000));
+ let d = Math.floor(s/86400);
+ let h = Math.floor(s%86400/3600);
+ let m = Math.floor(s%3600/60);
+ let sec = s%60;
+ document.getElementById("timer").textContent =
+ `${d} dagen ${h} uren ${m} minuten ${sec} seconden`;
+}
+update();
+setInterval(update,1000);
+</script>
+</body>
+</html>
